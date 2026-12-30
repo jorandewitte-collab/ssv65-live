@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f4f">
+<title>SSV’65 · Finales MO15/13 · Live</title>
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0b1f4f; --blue: #1747d6; --sky: #8fd0ff; --bg: #eef2f9; --card: #fff; --ink: #0b1f4f;
+    --muted: #5d6b85; --line: #dfe5f0; --row: #f3f6fb; --ours: #e3edff;
+    --live: #e5383b; --ok: #12925a; --warn: #d98a00; --gold: #f0b400;
+    --cond: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.4 Montserrat, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+  header { background: var(--navy); color: #fff; position: sticky; top: 0; z-index: 5; overflow: hidden; }
+  header::before, header::after { content: ""; position: absolute; top: -20px; bottom: -20px; width: 14px; transform: skewX(-22deg); }
+  header::before { right: 118px; background: var(--blue); box-shadow: 22px 0 0 var(--sky), 44px 0 0 var(--blue); }
+  header::after { display: none; }
+  @media (max-width: 640px) { header::before { display: none; } .kicker .long { display: none; } }
+  .hd .txt { position: relative; z-index: 1; }
+  .hd { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 14px 4px; max-width: 760px; margin: 0 auto; }
+  .hd .txt { flex: 1; min-width: 0; }
+  .kicker { font-size: 11px; font-weight: 700; color: var(--sky); letter-spacing: .4px; }
+  h1 { font-family: var(--cond); font-style: italic; font-weight: 800; font-size: 30px; line-height: 1; margin: 2px 0; text-transform: uppercase; }
+  .sub { font-size: 12px; font-weight: 600; opacity: .9; }
+  .logo { width: 62px; height: 62px; border-radius: 50%; background: #fff; flex: none; position: relative; z-index: 1; }
+  .conn { font-size: 11px; display: inline-flex; align-items: center; gap: 5px; margin-left: 8px; color: #cfe0ff; }
+  .conn i { width: 8px; height: 8px; border-radius: 50%; background: #999; display: inline-block; }
+  .conn.on i { background: #3ddc84; } .conn.off i { background: var(--live); }
+  nav { display: flex; max-width: 760px; margin: 6px auto 0; position: relative; }
+  nav a { flex: 1; text-align: center; padding: 10px 0 11px; color: #b9c8e6; text-decoration: none; font-weight: 700; font-size: 13px;
+    text-transform: uppercase; letter-spacing: .5px; border-bottom: 3px solid transparent; }
+  nav a.active { color: #fff; border-color: var(--sky); }
+  main { max-width: 760px; margin: 0 auto; padding: 14px 12px 30px; }
+  section.card { background: var(--card); border-radius: 4px; padding: 14px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(11,31,79,.08); }
+  h2 { font-family: var(--cond); font-style: italic; font-weight: 800; font-size: 24px; color: var(--blue); margin: 0 0 10px; line-height: 1.05; }
+  h2 small { font-family: Montserrat, sans-serif; font-style: normal; font-size: 12px; font-weight: 700; color: var(--muted); margin-left: 6px; }
+  h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); margin: 14px 0 6px; }
+  .note { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
+  table { width: 100%; border-collapse: collapse; }
+  thead th { background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; padding: 8px 4px; }
+  td { padding: 9px 4px; text-align: center; border-bottom: 2px solid #fff; background: var(--row); font-variant-numeric: tabular-nums; }
+  th.team, td.team { text-align: left; padding-left: 8px; }
+  td.team { font-weight: 700; }
+  td.pts { font-weight: 800; font-size: 17px; color: var(--blue); }
+  tr.ours td { background: var(--ours); color: var(--blue); }
+  tr.ours td:first-child { box-shadow: inset 4px 0 0 var(--blue); }
+  .rank { font-weight: 800; width: 34px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--live); margin-left: 6px; vertical-align: middle; animation: pulse 1.2s infinite; }
+  @keyframes pulse { 50% { opacity: .25; } }
+  @media (max-width: 430px) { .hide-sm { display: none; } td, thead th { padding: 8px 2px; } h1 { font-size: 26px; } }
+  .livebar { display: grid; gap: 8px; margin-bottom: 14px; }
+  .liveitem { background: var(--navy); color: #fff; border-radius: 4px; padding: 10px 12px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; border-left: 5px solid var(--live); }
+  .liveitem .t { font-weight: 700; font-size: 14px; } .liveitem .t.r { text-align: right; }
+  .liveitem .sc { font-family: var(--cond); font-style: italic; font-size: 34px; font-weight: 800; }
+  .liveitem .meta { grid-column: 1 / -1; font-size: 11.5px; opacity: .85; display: flex; justify-content: space-between; }
+  .badge { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; letter-spacing: .4px; text-transform: uppercase; }
+  .b-live { background: var(--live); color: #fff; } .b-klaar { background: #dff3e9; color: var(--ok); } .b-gepland { background: #e8edf6; color: var(--muted); }
+  .list { display: grid; gap: 4px; }
+  .row { display: grid; grid-template-columns: 54px 1fr auto 1fr; gap: 8px; align-items: center; padding: 8px 6px; background: var(--row); font-size: 14px; }
+  .row.ours { background: var(--ours); }
+  .row .time { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .row .h { text-align: right; } .row .s { font-weight: 800; min-width: 46px; text-align: center; font-variant-numeric: tabular-nums; }
+  .ssv { color: var(--blue); font-weight: 700; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { padding: 8px 10px; border-radius: 4px; background: var(--row); font-size: 13.5px; }
+  .chip b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .4px; }
+  .s-good b { color: var(--ok); } .s-own b { color: var(--blue); } .s-open b { color: var(--warn); } .s-out b { color: var(--muted); } .s-dec b { color: var(--live); }
+  .scen td { font-size: 12.5px; } .scen td.lead { font-weight: 700; text-align: left; }
+  /* SSV-tab */
+  .teamhead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .teamhead h2 { margin: 0; }
+  .ready { color: var(--blue); font-weight: 800; font-size: 13px; }
+  .status2 { display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
+  .status2 .chip { flex: 1; min-width: 140px; }
+  .sched td { font-size: 13.5px; }
+  .sched td.res { font-weight: 800; }
+  .w { color: var(--ok); } .l { color: var(--live); } .d { color: var(--warn); }
+  .scorers { display: grid; gap: 4px; }
+  .scorer { display: grid; grid-template-columns: 28px 1fr auto; gap: 8px; align-items: center; background: var(--row); padding: 8px 10px; }
+  .scorer .pos { font-weight: 800; color: var(--muted); }
+  .scorer .n { font-weight: 700; } .scorer .n small { display: block; font-weight: 500; color: var(--muted); font-size: 11.5px; }
+  .scorer .g { font-family: var(--cond); font-style: italic; font-weight: 800; font-size: 26px; color: var(--blue); }
+  .scorer.top { background: #fff6d6; } .scorer.top .pos { color: var(--gold); }
+  .squad { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .squad span { background: var(--row); padding: 6px 8px 6px 10px; font-size: 13px; display: inline-flex; gap: 6px; align-items: center; }
+  .squad button { border: 0; background: none; color: var(--muted); font-size: 16px; padding: 0 2px; cursor: pointer; }
+  .plist { display: grid; gap: 4px; margin-top: 6px; }
+  .prow { display: grid; grid-template-columns: 1fr auto 38px 28px 38px 30px; align-items: center; gap: 6px; background: var(--row); padding: 4px 6px 4px 10px; }
+  .prow .pn { font-weight: 700; font-size: 14px; } .prow .pl { font-size: 11.5px; color: var(--muted); }
+  .prow .pk { text-align: center; font-weight: 800; color: var(--blue); }
+  .ps { height: 34px; background: #e2e8f4; color: var(--ink); font-size: 18px; } .px { background: none; color: var(--muted); font-size: 18px; }
+  .addrow { display: flex; gap: 6px; margin-top: 8px; }
+  .addrow input { flex: 1; font: inherit; padding: 9px 10px; border: 1px solid var(--line); border-radius: 4px; }
+  .callout { background: var(--blue); color: #fff; padding: 14px; border-radius: 4px; margin-bottom: 14px; }
+  .callout b.big { font-family: var(--cond); font-style: italic; font-size: 22px; display: block; }
+  .callout p { margin: 2px 0 10px; font-size: 13px; } .callout p:last-child { margin-bottom: 0; }
+  .facts { display: grid; gap: 6px; }
+  .fact { display: grid; grid-template-columns: 76px 1fr; gap: 10px; align-items: center; background: var(--row); padding: 8px 10px; }
+  .fact .k { font-family: var(--cond); font-style: italic; font-weight: 800; font-size: 22px; color: var(--blue); text-align: center; }
+  .fact .v { font-size: 13px; } .fact .v b { display: block; }
+  /* invoer */
+  .filters { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .filters button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 13px; font-weight: 600; }
+  .filters button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .match { background: var(--card); border-radius: 4px; padding: 12px; margin-bottom: 12px; border-left: 5px solid var(--line); box-shadow: 0 1px 2px rgba(11,31,79,.08); }
+  .match.ours { border-left-color: var(--blue); } .match.live { border-left-color: var(--live); }
+  .match .head { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+  .side { display: grid; grid-template-columns: 1fr 52px 50px 52px; align-items: center; gap: 8px; padding: 6px 0; }
+  .side .nm { font-weight: 700; font-size: 15px; } .side .nm.ours { color: var(--blue); }
+  .side .num { font-family: var(--cond); font-style: italic; font-size: 36px; font-weight: 800; text-align: center; }
+  .goals { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: -2px; }
+  .goals { display: grid; gap: 6px; margin-top: 2px; }
+  .goal { display: grid; grid-template-columns: 22px 1fr; align-items: center; gap: 6px; font-size: 13px; }
+  .goal select { font: inherit; font-size: 15px; font-weight: 700; padding: 10px 8px; border-radius: 4px; border: 1px solid var(--line);
+    background: var(--ours); color: var(--blue); width: 100%; }
+  .goal select.unk { background: #fff3d1; color: #8a5a00; border-color: #f0c860; }
+  .btn { border: 0; border-radius: 4px; font: inherit; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+  .pm { height: 50px; font-size: 26px; background: #e8edf6; color: var(--ink); }
+  .pm.plus { background: var(--blue); color: #fff; }
+  .pm:active { transform: scale(.96); }
+  .actions { display: flex; gap: 8px; margin-top: 8px; }
+  .actions .btn { flex: 1; padding: 12px; font-size: 14px; }
+  .b-start { background: var(--live); color: #fff; } .b-end { background: var(--ok); color: #fff; }
+  .b-reopen { background: #e8edf6; color: var(--ink); } .b-wis { flex: 0 0 auto !important; background: transparent; color: var(--muted); font-weight: 500; }
+  details.settings summary { cursor: pointer; font-weight: 700; padding: 4px 0; }
+  .slotgrid { display: grid; grid-template-columns: 120px 1fr; gap: 8px 10px; align-items: center; margin-top: 10px; }
+  .slotgrid label { font-size: 13px; color: var(--muted); }
+  .slotgrid input { font: inherit; padding: 9px 10px; border: 1px solid var(--line); border-radius: 4px; width: 100%; }
+  .save { margin-top: 12px; padding: 11px 16px; background: var(--navy); color: #fff; }
+  .small { padding: 9px 14px; background: var(--navy); color: #fff; }
+  .danger { margin-top: 12px; padding: 10px 14px; background: #fff; color: var(--live); border: 1px solid var(--live) !important; }
+  /* kies-speelster */
+  .sheet-bg { position: fixed; inset: 0; background: rgba(11,31,79,.45); z-index: 20; display: flex; align-items: flex-end; justify-content: center; }
+  .sheet { background: #fff; width: 100%; max-width: 560px; border-radius: 12px 12px 0 0; padding: 16px 14px calc(16px + env(safe-area-inset-bottom)); max-height: 85vh; overflow: auto; }
+  .sheet h2 { font-size: 22px; }
+  .pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin: 8px 0; }
+  .pick button { padding: 14px 8px; background: var(--ours); color: var(--blue); font-size: 15px; }
+  .pick button.cur { background: var(--blue); color: #fff; }
+  .sheet .skip { width: 100%; padding: 12px; background: #e8edf6; color: var(--ink); margin-top: 6px; }
+  footer { background: var(--navy); color: #fff; text-align: center; padding: 14px; font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 22px; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 6px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 30; }
+  .toast.show { opacity: 1; }
+  .empty { color: var(--muted); font-size: 13.5px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <div class="txt">
+      <div class="kicker">SSV’65 / <span class="long">53e </span>JEUGDKERSTZAALVOETBAL<span class="long">TOERNOOI</span></div>
+      <h1>Finales MO15/13 · Live</h1>
+      <div class="sub">Do 31 december 2026 · Omnium Goes <span id="conn" class="conn"><i></i><span>verbinden…</span></span></div>
+    </div>
+    <img class="logo" src="logo.png" alt="SSV’65">
+  </div>
+  <nav>
+    <a href="#stand" data-view="stand">Stand</a>
+    <a href="#ssv" data-view="ssv">SSV’65</a>
+    <a href="#invoer" data-view="invoer">Invoeren</a>
+  </nav>
+</header>
+<main id="app"></main>
+<footer>Twee teams. Eén SSV’65!</footer>
+<div id="sheet"></div>
+<div id="toast" class="toast"></div>
+
+<script type="module">
+import { post as storePost, subscribe, configured } from './store.js';
+const SLOT_KEYS = ['p1', 'p2', 'p3', 'pl1', 'pl2'];
+const SLOT_LABEL = { p1: 'Nr 1 poule', p2: 'Nr 2 poule', p3: 'Nr 3 poule', pl1: 'Nr 1 plaatsing', pl2: 'Nr 2 plaatsing' };
+const SHORT = { 'Kloetinge 1': 'K1', 'Bevelanders 1': 'B1', 'Bevelanders MO13-2': 'B13', 'SSV’65 - 1': 'SSV 1', 'SSV’65 - 2': 'SSV 2' };
+// Uit FINALESMO15.pdf (herzien 30-12-2026)
+const ROUTE = {
+  p1: 'Poule 28 december · 1e plek', p2: 'Poule 28 december · 2e plek', p3: 'Poule 28 december · 3e plek',
+  pl1: 'Plaatsing 29 december · 1e · 7 punten', pl2: 'Plaatsing 29 december · 2e · 3 punten',
+};
+const NICK = { 'SSV’65 - 1': 'De Uitdagers', 'SSV’65 - 2': 'De Lolmakers' };
+const FACTS = [
+  ['0–0', 'SSV’65 - 1 hield Kloetinge 1 van scoren', 'De nul gehouden tegen de poulewinnaar.'],
+  ['7 uit 9', 'SSV’65 - 1 bleef ongeslagen', 'Plaatsingsronde gewonnen, maar één tegendoelpunt.'],
+  ['1–1', 'SSV’65 - 2 pakte een punt tegen Bevelanders 1', 'Om 09:24 in hal 2 opnieuw tegen elkaar.'],
+  ['1–3', 'SSV’65 - 2 vond de opening tegen Kloetinge 1', 'Het enige tegendoelpunt van Kloetinge 1 in de poule.'],
+  ['3–0 / 2–0', 'Beide teams wonnen ruim van Bevelanders MO13-2', 'En SSV’65 - 1 won in de plaatsing opnieuw met 2–0.'],
+];
+let state = null;
+let onlyOurs = localStorage.getItem('onlyOurs') === '1';
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const isOurs = (name) => /^ssv/i.test(String(name).trim());
+const nm = (slot) => state.slots[slot];
+const sh = (slot) => SHORT[nm(slot)] || nm(slot);
+const ourSlots = () => SLOT_KEYS.filter((k) => isOurs(nm(k))).sort((a, b) => nm(a).localeCompare(nm(b)));
+const tn = (slot) => `<span class="${isOurs(nm(slot)) ? 'ssv' : ''}">${esc(nm(slot))}</span>`;
+
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1700);
+}
+
+// ---------- berekening ----------
+const counted = (m) => m.status === 'klaar' || m.status === 'live';
+
+function table(matches, use = counted) {
+  const t = {};
+  for (const k of SLOT_KEYS) t[k] = { key: k, name: nm(k), g: 0, w: 0, d: 0, l: 0, pts: 0, gf: 0, ga: 0, live: false };
+  for (const m of matches) {
+    if (!use(m)) continue;
+    const H = t[m.home], A = t[m.away];
+    if (m.status === 'live') { H.live = true; A.live = true; }
+    H.g++; A.g++; H.gf += m.hs; H.ga += m.as; A.gf += m.as; A.ga += m.hs;
+    if (m.hs > m.as) { H.w++; A.l++; H.pts += 3; } else if (m.hs < m.as) { A.w++; H.l++; A.pts += 3; } else { H.d++; A.d++; H.pts++; A.pts++; }
+  }
+  return Object.values(t).map((x) => ({ ...x, gd: x.gf - x.ga }));
+}
+
+// Rangorde: punten, doelsaldo, doelpunten voor, onderling resultaat. Nog gelijk: drie strafschoppen.
+function ranked(rows, matches) {
+  const base = (a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf;
+  const sorted = [...rows].sort((a, b) => base(a, b) || SLOT_KEYS.indexOf(a.key) - SLOT_KEYS.indexOf(b.key));
+  const out = [];
+  for (let i = 0; i < sorted.length;) {
+    let j = i; while (j < sorted.length && base(sorted[i], sorted[j]) === 0) j++;
+    const group = sorted.slice(i, j).map((r) => ({ ...r, h2h: null }));
+    if (group.length > 1) {
+      const keys = new Set(group.map((r) => r.key));
+      const mutual = matches.filter((m) => keys.has(m.home) && keys.has(m.away));
+      if (mutual.every(counted)) {
+        const hp = {}; group.forEach((r) => (hp[r.key] = 0));
+        for (const m of mutual) { if (m.hs > m.as) hp[m.home] += 3; else if (m.hs < m.as) hp[m.away] += 3; else { hp[m.home]++; hp[m.away]++; } }
+        group.forEach((r) => (r.h2h = hp[r.key]));
+        group.sort((a, b) => b.h2h - a.h2h);
+      }
+    }
+    group.forEach((r, k) => { const prev = group[k - 1]; r.rank = k > 0 && (r.h2h === null || r.h2h === prev.h2h) ? prev.rank : i + k + 1; });
+    out.push(...group); i = j;
+  }
+  out.forEach((r) => (r.shared = out.filter((x) => x.rank === r.rank).length > 1));
+  return out;
+}
+
+// Zekerheden op basis van afgelopen wedstrijden: alle uitkomsten (winst/gelijk/verlies) van de rest doorrekenen.
+function outlook(matches) {
+  const done = (m) => m.status === 'klaar';
+  const base = {}; table(matches, done).forEach((r) => (base[r.key] = r.pts));
+  const open = matches.filter((m) => !done(m));
+  const res = {}; SLOT_KEYS.forEach((k) => (res[k] = { titlePossible: false, titleSure: true, ownHand: true, podPossible: false, podSure: true, max: base[k] }));
+  for (let c = 0; c < 3 ** open.length; c++) {
+    const pts = { ...base }; const winsAll = {}; SLOT_KEYS.forEach((k) => (winsAll[k] = true));
+    for (let i = 0, x = c; i < open.length; i++, x = Math.floor(x / 3)) {
+      const o = x % 3, m = open[i];
+      if (o === 0) { pts[m.home] += 3; winsAll[m.away] = false; }
+      else if (o === 1) { pts[m.home]++; pts[m.away]++; winsAll[m.home] = winsAll[m.away] = false; }
+      else { pts[m.away] += 3; winsAll[m.home] = false; }
+    }
+    for (const k of SLOT_KEYS) {
+      const above = SLOT_KEYS.filter((o) => o !== k && pts[o] > pts[k]).length;
+      const atLeast = SLOT_KEYS.filter((o) => o !== k && pts[o] >= pts[k]).length;
+      const r = res[k];
+      r.max = Math.max(r.max, pts[k]);
+      if (above === 0) r.titlePossible = true;
+      if (atLeast > 0) { r.titleSure = false; if (winsAll[k]) r.ownHand = false; }
+      if (above <= 2) r.podPossible = true;
+      if (atLeast > 2) r.podSure = false;
+    }
+  }
+  return res;
+}
+
+function statuses(rows, matches) {
+  const allDone = matches.every((m) => m.status === 'klaar');
+  const ol = outlook(matches);
+  return rows.map((r) => {
+    const o = ol[r.key]; let title, tc, pod, pc;
+    if (allDone) {
+      title = r.rank === 1 ? (r.shared ? 'Strafschoppen' : 'Kampioen') : 'Geen titel'; tc = r.rank === 1 ? (r.shared ? 's-dec' : 's-good') : 's-out';
+      pod = r.rank <= 3 ? 'Podium' : 'Geen podium'; pc = r.rank <= 3 ? 's-good' : 's-out';
+    } else {
+      if (o.titleSure) { title = 'Zeker kampioen'; tc = 's-good'; }
+      else if (!o.titlePossible) { title = 'Geen titel meer'; tc = 's-out'; }
+      else if (o.ownHand) { title = 'Titel in eigen hand'; tc = 's-own'; }
+      else { title = 'Titel nog open'; tc = 's-open'; }
+      if (o.podSure) { pod = 'Podium zeker'; pc = 's-good'; }
+      else if (!o.podPossible) { pod = 'Geen podium meer'; pc = 's-out'; }
+      else { pod = 'Podium mogelijk'; pc = 's-open'; }
+    }
+    return { ...r, title, tc, pod, pc, max: o.max };
+  });
+}
+
+function scenarios(matches) {
+  const open = matches.filter((m) => m.status !== 'klaar');
+  if (open.length === 0 || open.length > 3) return null;
+  const base = {}; table(matches, (m) => m.status === 'klaar').forEach((r) => (base[r.key] = r.pts));
+  const res = [];
+  for (let c = 0; c < 3 ** open.length; c++) {
+    const pts = { ...base }; const picks = [];
+    for (let i = 0, x = c; i < open.length; i++, x = Math.floor(x / 3)) {
+      const o = x % 3, m = open[i];
+      if (o === 0) { pts[m.home] += 3; picks.push(sh(m.home) + ' wint'); }
+      else if (o === 1) { pts[m.home]++; pts[m.away]++; picks.push('gelijk'); }
+      else { pts[m.away] += 3; picks.push(sh(m.away) + ' wint'); }
+    }
+    const top = Math.max(...Object.values(pts));
+    res.push({ picks, leaders: SLOT_KEYS.filter((k) => pts[k] === top), top });
+  }
+  return { open, res };
+}
+
+function scorers(slot) {
+  const by = {};
+  for (const g of state.goals.filter((g) => g.slot === slot)) {
+    const m = state.matches.find((x) => x.id === g.match);
+    const opp = m.home === slot ? m.away : m.home;
+    const p = (by[g.player] = by[g.player] || { name: g.player, n: 0, fin: 0, prior: 0, vs: {} });
+    p.n++; p.fin++;
+    p.vs[sh(opp)] = (p.vs[sh(opp)] || 0) + 1;
+  }
+  // doelpunten uit poule en plaatsing (28-29 dec)
+  for (const [name, k] of Object.entries((state.prior || {})[slot] || {})) {
+    const p = (by[name] = by[name] || { name, n: 0, fin: 0, prior: 0, vs: {} });
+    p.n += k; p.prior += k;
+  }
+  const list = Object.values(by).filter((x) => x.n > 0).sort((a, b) => b.n - a.n || b.fin - a.fin || a.name.localeCompare(b.name));
+  const total = state.matches.reduce((s, m) => s + (m.home === slot && m.status !== 'gepland' ? m.hs : 0) + (m.away === slot && m.status !== 'gepland' ? m.as : 0), 0);
+  return { list, total, unknown: total - list.reduce((s, x) => s + x.fin, 0) };
+}
+
+// ---------- weergave ----------
+const view = () => (['#invoer', '#ssv'].includes(location.hash) ? location.hash.slice(1) : 'stand');
+
+let pendingRender = false;
+function render() {
+  pendingRender = false;
+  document.querySelectorAll('nav a').forEach((a) => a.classList.toggle('active', a.dataset.view === view()));
+  if (!state) { $('#app').innerHTML = '<p class="empty">Laden…</p>'; return; }
+  ({ invoer: renderInvoer, ssv: renderSSV, stand: renderStand })[view()]();
+}
+
+function liveBar() {
+  const live = state.matches.filter((m) => m.status === 'live');
+  if (!live.length) return '';
+  return '<div class="livebar">' + live.map((m) => `
+    <div class="liveitem"><div class="t">${esc(nm(m.home))}</div><div class="sc">${m.hs} – ${m.as}</div><div class="t r">${esc(nm(m.away))}</div>
+    <div class="meta"><span><span class="badge b-live">Live</span> Hal ${m.hal}</span><span>${m.time} – ${m.end}</span></div></div>`).join('') + '</div>';
+}
+
+function renderStand() {
+  const ms = state.matches;
+  const rows = statuses(ranked(table(ms), ms), ms);
+  const live = ms.filter((m) => m.status === 'live');
+  const done = ms.filter((m) => m.status === 'klaar');
+  const upcoming = ms.filter((m) => m.status === 'gepland').slice(0, 4);
+  let h = liveBar();
+  h += `<section class="card"><h2>Stand van de finalepoule</h2><table>
+    <thead><tr><th>#</th><th class="team">Team</th><th>G</th><th class="hide-sm">W</th><th class="hide-sm">GL</th><th class="hide-sm">V</th>
+    <th>Doelp.</th><th>+/–</th><th>Pnt</th></tr></thead><tbody>` +
+    rows.map((r) => `<tr class="${isOurs(r.name) ? 'ours' : ''}">
+      <td class="rank">${r.shared ? r.rank + '=' : r.rank}</td>
+      <td class="team">${esc(r.name)}${r.live ? '<span class="dot" title="speelt nu"></span>' : ''}</td>
+      <td>${r.g}</td><td class="hide-sm">${r.w}</td><td class="hide-sm">${r.d}</td><td class="hide-sm">${r.l}</td>
+      <td>${r.gf}–${r.ga}</td><td>${r.gd > 0 ? '+' : ''}${r.gd}</td><td class="pts">${r.pts}</td></tr>`).join('') +
+    `</tbody></table>
+    <p class="note">${done.length} van 10 wedstrijden gespeeld${live.length ? ` · <b>incl. ${live.length} lopende wedstrijd${live.length > 1 ? 'en' : ''}</b> (stand als het zo blijft)` : ''}.
+    ${rows.some((r) => r.shared && r.g > 0) ? '<br>= betekent helemaal gelijk, ook onderling. Gaat het om een plek die ertoe doet, dan volgen drie strafschoppen.' : ''}</p></section>`;
+
+  h += `<section class="card"><h2>Titelstrijd <small>na afgelopen wedstrijden</small></h2><div class="chips">` +
+    rows.map((r) => `<div class="chip ${r.tc}"><b>${r.title}</b>${esc(r.name)} · max ${r.max} pnt</div>`).join('') +
+    `</div><p class="note">In eigen hand = alles winnen is genoeg voor de titel. Nog open = kan nog, maar hangt ook van anderen af.</p></section>`;
+
+  const sc = scenarios(ms);
+  if (sc) {
+    h += `<section class="card"><h2>Wie wint? Alle uitkomsten</h2>
+      <p class="note" style="margin:0 0 8px">Nog te spelen: ${sc.open.map((m) => `${m.time} ${esc(nm(m.home))} – ${esc(nm(m.away))}`).join(' · ')}</p>
+      <table class="scen"><thead><tr>${sc.open.map((m) => `<th>${m.time} H${m.hal}</th>`).join('')}<th class="team">Bovenaan op punten</th></tr></thead><tbody>` +
+      sc.res.map((r) => `<tr>${r.picks.map((p) => `<td>${esc(p)}</td>`).join('')}<td class="lead">${
+        r.leaders.length === 1 ? esc(nm(r.leaders[0])) : 'Gelijk: ' + r.leaders.map((k) => esc(sh(k))).join(' / ') + ' <span style="font-weight:400;color:var(--muted)">(doelsaldo beslist)</span>'
+      } <span style="font-weight:400;color:var(--muted)">${r.top} pnt</span></td></tr>`).join('') + `</tbody></table></section>`;
+  }
+  if (upcoming.length) h += `<section class="card"><h2>Hierna</h2><div class="list">` + upcoming.map(rowHtml).join('') + `</div></section>`;
+  if (done.length) h += `<section class="card"><h2>Uitslagen</h2><div class="list">` + done.map(rowHtml).join('') + `</div></section>`;
+  h += `<p class="note">Hal 1, 2 en 3 · 13 minuten per wedstrijd · het thuisteam trapt af.<br>
+    Winst 3 punten, gelijk 1. Bij gelijke punten telt eerst het doelsaldo, dan doelpunten voor, daarna het onderlinge resultaat. Nog gelijk? Dan volgen drie strafschoppen.</p>`;
+  $('#app').innerHTML = h;
+}
+
+function rowHtml(m) {
+  const ours = isOurs(nm(m.home)) || isOurs(nm(m.away));
+  const score = m.status === 'gepland' ? '–' : `${m.hs} – ${m.as}`;
+  return `<div class="row ${ours ? 'ours' : ''}"><span class="time">${m.time}<br>Hal ${m.hal}</span>
+    <span class="h">${tn(m.home)}</span><span class="s">${score}</span><span>${tn(m.away)}</span></div>`;
+}
+
+function renderSSV() {
+  const ms = state.matches;
+  const rows = statuses(ranked(table(ms), ms), ms);
+  let h = liveBar();
+  const slots = ourSlots();
+  if (!slots.length) { $('#app').innerHTML = '<p class="empty">Geen SSV-team gevonden in de teamnamen.</p>'; return; }
+
+  // topscorer over beide teams
+  const all = slots.flatMap((s) => scorers(s).list.map((x) => ({ ...x, team: s })));
+  if (all.length) {
+    const best = Math.max(...all.map((x) => x.n));
+    const tops = all.filter((x) => x.n === best);
+    h += `<div class="callout"><b class="big">Topscorer SSV’65: ${tops.map((t) => esc(t.name)).join(', ')}</b>
+      <p>${best} doelpunt${best > 1 ? 'en' : ''}${tops.length === 1 ? ' · ' + esc(nm(tops[0].team)) : ''}</p></div>`;
+  }
+
+  for (const s of slots) {
+    const r = rows.find((x) => x.key === s);
+    const mine = ms.filter((m) => m.home === s || m.away === s);
+    const last = mine[mine.length - 1];
+    const sc = scorers(s);
+    h += `<section class="card"><div class="teamhead"><h2>${esc(nm(s))}${NICK[nm(s)] ? ` <small>${NICK[nm(s)]}</small>` : ''}</h2><span class="ready">Klaar om ${last.end}</span></div>
+      <p class="note" style="margin-top:2px">${ROUTE[s] || ''}</p>
+      <div class="status2">
+        <div class="chip"><b>Plek nu</b>${r.shared ? r.rank + '=' : r.rank} · ${r.pts} pnt · ${r.gf}–${r.ga}</div>
+        <div class="chip ${r.pc}"><b>${r.pod}</b>Doel: podium</div>
+        <div class="chip ${r.tc}"><b>${r.title}</b>max ${r.max} pnt</div>
+      </div>
+      <table class="sched"><thead><tr><th>Tijd</th><th>Hal</th><th class="team">Tegenstander</th><th class="hide-sm">SSV</th><th>Uitslag</th></tr></thead><tbody>` +
+      mine.map((m) => {
+        const home = m.home === s, opp = home ? m.away : m.home;
+        const f = home ? m.hs : m.as, a = home ? m.as : m.hs;
+        const res = m.status === 'gepland' ? '–' : `<span class="${f > a ? 'w' : f < a ? 'l' : 'd'}">${f}–${a}</span>${m.status === 'live' ? '<span class="dot"></span>' : ''}`;
+        return `<tr><td>${m.time}</td><td><b>${m.hal}</b></td><td class="team">${tn(opp)}</td><td class="hide-sm">${home ? 'Thuis' : 'Uit'}</td><td class="res">${res}</td></tr>`;
+      }).join('') + `</tbody></table>
+      <p class="note">Uitslag vanuit ${esc(nm(s))} gezien. Thuis = wij trappen af.</p>
+      <h3>Topscorers · hele toernooi</h3>` +
+      (sc.list.length ? `<div class="scorers">` + sc.list.map((x, i) => `<div class="scorer ${x.n === sc.list[0].n ? 'top' : ''}">
+          <span class="pos">${x.n === sc.list[0].n ? '★' : i + 1}</span>
+          <span class="n">${esc(x.name)}<small>${[x.prior ? `${x.prior}× poule/plaatsing` : '', ...Object.entries(x.vs).map(([o, n]) => `${n}× vs ${esc(o)}`)].filter(Boolean).join(' · ')}</small></span>
+          <span class="g">${x.n}</span></div>`).join('') + `</div>` : `<p class="empty">Nog geen doelpuntenmakers ingevoerd.</p>`) +
+      (sc.unknown > 0 ? `<p class="note">${sc.unknown} doelpunt${sc.unknown > 1 ? 'en' : ''} zonder naam. Kies bij Invoeren in het gele vakje wie scoorde.</p>` : '') +
+      `<h3>Selectie</h3>
+      <p class="note" style="margin-top:0">Eerder = doelpunten in de poule (28 dec) en plaatsing (29 dec).</p>
+      <div class="plist">${(state.players[s] || []).map((n) => { const k = ((state.prior || {})[s] || {})[n] || 0; return `<div class="prow">
+        <span class="pn">${esc(n)}</span><span class="pl">eerder</span>
+        <button class="btn ps" data-prior="${esc(n)}" data-slot="${s}" data-pd="-1" aria-label="min">−</button><span class="pk">${k}</span>
+        <button class="btn ps" data-prior="${esc(n)}" data-slot="${s}" data-pd="1" aria-label="plus">+</button>
+        <button class="btn px" data-rmp="${esc(n)}" data-slot="${s}" aria-label="verwijder">×</button></div>`; }).join('') || '<span class="empty">Nog geen speelsters. Voeg ze hier toe, of tijdens het invoeren.</span>'}</div>
+      <form class="addrow" data-addp="${s}"><input name="n" placeholder="Naam speelster" autocomplete="off"><button class="btn small">Toevoegen</button></form>
+      </section>`;
+  }
+
+  h += `<section class="card"><h2>Let op</h2>
+    <div class="facts">
+      <div class="fact"><span class="k">10:48</span><span class="v"><b>SSV’65 - 2 tegen SSV’65 - 1 in hal 3</b>SSV’65 - 2 trapt af. Eén team draagt hesjes.</span></div>
+      <div class="fact"><span class="k">11:44</span><span class="v"><b>Tegelijk in twee hallen</b>SSV’65 - 1 in hal 1, SSV’65 - 2 in hal 2.</span></div>
+      <div class="fact"><span class="k">5+</span><span class="v"><b>Eigen begeleider per team</b>Minimaal vijf jaar ouder dan de speelsters.</span></div>
+    </div></section>`;
+
+  h += `<section class="card"><h2>Waarom beide teams kans maken op het podium</h2><div class="facts">` +
+    FACTS.map(([k, t, v]) => `<div class="fact"><span class="k">${k}</span><span class="v"><b>${t}</b>${v}</span></div>`).join('') +
+    `</div><div class="callout" style="margin:12px 0 0"><b class="big">Onze ambitie</b><p>Een podiumplaats voor beide teams.</p></div></section>`;
+
+  h += `<section class="card"><h2>Zo bereikten ze de finalepoule</h2><div class="list">` +
+    SLOT_KEYS.map((k) => `<div class="row ${isOurs(nm(k)) ? 'ours' : ''}" style="grid-template-columns:1fr auto"><span>${tn(k)}</span><span class="time">${ROUTE[k]}</span></div>`).join('') +
+    `</div><p class="note">Kloetinge 2 eindigde ook met 7 punten in de plaatsing, maar heeft de finaleplaats afgestaan wegens te weinig speelsters.</p></section>`;
+  $('#app').innerHTML = h;
+}
+
+function renderInvoer() {
+  const ms = state.matches.filter((m) => !onlyOurs || isOurs(nm(m.home)) || isOurs(nm(m.away)));
+  let h = `<div class="filters">
+    <button data-f="0" class="${onlyOurs ? '' : 'on'}">Alle wedstrijden</button>
+    <button data-f="1" class="${onlyOurs ? 'on' : ''}">Alleen SSV’65</button></div>`;
+  h += ms.map((m) => {
+    const ours = isOurs(nm(m.home)) || isOurs(nm(m.away));
+    const side = (slot, key, sideName) => {
+      let goals = '';
+      if (isOurs(nm(slot)) && m[key] > 0) {
+        const gs = state.goals.filter((g) => g.match === m.id && g.slot === slot);
+        const sel = (attrs, cur) => {
+          const list = [...(state.players[slot] || [])];
+          if (cur && !list.includes(cur)) list.push(cur);
+          return `<select class="${cur ? '' : 'unk'}" ${attrs} data-id="${m.id}" data-side="${sideName}" data-slot="${slot}">
+            <option value="">${cur ? '– maker onbekend –' : '– wie scoorde? –'}</option>
+            ${list.map((n) => `<option value="${esc(n)}" ${n === cur ? 'selected' : ''}>${esc(n)}</option>`).join('')}
+            <option value="__new">+ Andere speelster…</option></select>`;
+        };
+        goals = `<div class="goals">${gs.map((g) => `<label class="goal">⚽${sel(`data-goal="${g.id}"`, g.player)}</label>`).join('')}${
+          Array.from({ length: m[key] - gs.length }, () => `<label class="goal">⚽${sel('data-assign="1"', '')}</label>`).join('')}</div>`;
+      }
+      return `<div class="side">
+        <span class="nm ${isOurs(nm(slot)) ? 'ours' : ''}">${esc(nm(slot))}</span>
+        <button class="btn pm" data-id="${m.id}" data-side="${sideName}" data-slot="${slot}" data-d="-1" aria-label="min">−</button>
+        <span class="num">${m[key]}</span>
+        <button class="btn pm plus" data-id="${m.id}" data-side="${sideName}" data-slot="${slot}" data-d="1" aria-label="plus">+</button>${goals}</div>`;
+    };
+    const act = m.status === 'gepland' ? `<button class="btn b-start" data-id="${m.id}" data-st="live">▶ Aftrap</button>`
+      : m.status === 'live' ? `<button class="btn b-end" data-id="${m.id}" data-st="klaar">✓ Einde wedstrijd</button>`
+      : `<button class="btn b-reopen" data-id="${m.id}" data-st="live">Heropenen</button>`;
+    return `<div class="match ${ours ? 'ours' : ''} ${m.status === 'live' ? 'live' : ''}">
+      <div class="head"><span>#${m.id} · ${m.time}–${m.end} · <b>Hal ${m.hal}</b></span><span class="badge b-${m.status}">${m.status}</span></div>
+      ${side(m.home, 'hs', 'home')}${side(m.away, 'as', 'away')}
+      <div class="actions">${act}${m.status !== 'gepland' ? `<button class="btn b-wis" data-wis="${m.id}">Wissen</button>` : ''}</div></div>`;
+  }).join('');
+  h += `<section class="card"><details class="settings"><summary>Teams per plek aanpassen</summary>
+    <p class="note">Het schema ligt vast per plek (nr 1 poule, nr 2 poule, …). Verander hier alleen de teamnamen,
+    het liefst vóór de eerste uitslag. Teams waarvan de naam met “SSV” begint, krijgen de SSV-kleur en topscorers.</p>
+    <form id="slots"><div class="slotgrid">` +
+    SLOT_KEYS.map((k) => `<label for="s-${k}">${SLOT_LABEL[k]}</label><input id="s-${k}" name="${k}" value="${esc(state.slots[k])}">`).join('') +
+    `</div><button class="btn save" type="submit">Opslaan</button></form>
+    <button class="btn danger" id="resetall">Alle uitslagen wissen</button></details></section>`;
+  $('#app').innerHTML = h;
+}
+
+// ---------- kies speelster ----------
+let sheetCtx = null;
+function openSheet(ctx) {
+  sheetCtx = ctx;
+  const list = state.players[ctx.slot] || [];
+  $('#sheet').innerHTML = `<div class="sheet-bg" data-close="1"><div class="sheet">
+    <h2>${ctx.goalId ? 'Doelpunt wijzigen' : 'Wie scoorde?'} <small>${esc(nm(ctx.slot))}</small></h2>
+    <div class="pick">${list.map((n) => `<button class="btn ${n === ctx.current ? 'cur' : ''}" data-pick="${esc(n)}">${esc(n)}</button>`).join('')}</div>
+    <form class="addrow" id="newp"><input name="n" placeholder="${list.length ? 'Andere speelster…' : 'Naam speelster'}" autocomplete="off"><button class="btn small">OK</button></form>
+    <button class="btn skip" data-pick="">${ctx.goalId ? 'Maker onbekend maken' : 'Weet ik niet / later'}</button></div></div>`;
+}
+function closeSheet() { sheetCtx = null; $('#sheet').innerHTML = ''; render(); }
+function pick(name) {
+  const c = sheetCtx; if (!c) return;
+  if (c.goalId) post(`/api/match/${c.id}`, { op: 'scorer', goalId: c.goalId, player: name });
+  else if (name) post(`/api/match/${c.id}`, { op: 'assign', side: c.side, player: name }).then(() => toast(`⚽ ${name}`));
+  closeSheet();
+}
+
+// ---------- acties ----------
+async function post(url, body) {
+  try { const s = await storePost(url, body); apply(s); return s; }
+  catch (e) { toast('Niet opgeslagen: ' + e.message); }
+}
+
+document.addEventListener('click', (e) => {
+  if (e.target.dataset && e.target.dataset.close) { closeSheet(); return; }
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.pick !== undefined) { pick(d.pick); return; }
+  if (d.f !== undefined) { onlyOurs = d.f === '1'; localStorage.setItem('onlyOurs', onlyOurs ? '1' : '0'); render(); return; }
+  if (d.d) {
+    post(`/api/match/${d.id}`, { op: 'inc', side: d.side, delta: Number(d.d) });
+    return;
+  }
+  if (d.prior) { post('/api/prior', { slot: d.slot, player: d.prior, delta: Number(d.pd) }); return; }
+  if (d.rmp) { if (confirm(`${d.rmp} uit de selectie halen? Gemaakte doelpunten blijven staan.`)) post('/api/players', { slot: d.slot, remove: d.rmp }); return; }
+  if (d.st) { post(`/api/match/${d.id}`, { op: 'status', status: d.st }); return; }
+  if (d.wis) { if (confirm('Deze wedstrijd terugzetten naar 0–0 en "gepland"? Ook de doelpuntenmakers van deze wedstrijd worden gewist.')) post(`/api/match/${d.wis}`, { op: 'reset' }); return; }
+  if (b.id === 'resetall') { if (confirm('Weet je het zeker? Alle 10 uitslagen en alle doelpuntenmakers worden gewist (teams en selecties blijven).')) post('/api/reset-all', {}); }
+});
+document.addEventListener('change', async (e) => {
+  const el = e.target; if (el.tagName !== 'SELECT') return;
+  let player = el.value; const d = el.dataset;
+  el.blur();
+  if (player === '__new') {
+    player = (prompt(`Naam speelster (${nm(d.slot)})`) || '').trim();
+    if (!player) { render(); return; }
+  }
+  if (d.goal) await post(`/api/match/${d.id}`, { op: 'scorer', goalId: Number(d.goal), player });
+  else if (player) { await post(`/api/match/${d.id}`, { op: 'assign', side: d.side, player }); toast(`⚽ ${player}`); }
+  render();
+});
+document.addEventListener('focusout', (e) => { if (e.target.tagName === 'SELECT' && pendingRender) setTimeout(render, 0); });
+
+document.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = e.target;
+  if (f.id === 'slots') { post('/api/slots', Object.fromEntries(new FormData(f).entries())).then((s) => s && toast('Teams opgeslagen')); return; }
+  const n = (f.elements.n && f.elements.n.value || '').trim();
+  if (f.id === 'newp') { if (n) pick(n); return; }
+  if (f.dataset.addp && n) post('/api/players', { slot: f.dataset.addp, add: n }).then(() => { const i = document.querySelector(`form[data-addp="${f.dataset.addp}"] input`); if (i) i.focus(); });
+});
+
+// ---------- live verbinding ----------
+function apply(s) {
+  if (state && s.version <= state.version && !pendingRender) return; // niets nieuws
+  if (state && s.version < state.version) return;
+  state = s;
+  const a = document.activeElement;
+  if (sheetCtx || (a && (a.tagName === 'SELECT' || (a.tagName === 'INPUT' && a.value)))) { pendingRender = true; return; } // niet storen tijdens kiezen/typen
+  render();
+}
+function setConn(on) {
+  const c = $('#conn'); c.className = 'conn ' + (on ? 'on' : 'off');
+  c.querySelector('span').textContent = on ? 'live' : 'geen verbinding';
+}
+window.addEventListener('hashchange', render);
+if (!configured) {
+  $('#app').innerHTML = '<section class="card"><h2>Nog niet gekoppeld</h2><p>Vul de Firebase-gegevens in <code>config.js</code> in.</p></section>';
+  setConn(false);
+} else {
+  subscribe(apply, setConn);
+  render();
+}
+</script>
+</body>
+</html>
