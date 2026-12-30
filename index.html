@@ -175,6 +175,12 @@
 <script type="module">
 import { post as storePost, subscribe, configured } from './store.js';
 const SLOT_KEYS = ['p1', 'p2', 'p3', 'pl1', 'pl2'];
+// Kijkversie voor ouders: …/ssv65-live/?kijk  (geen invoertab, geen knoppen)
+const KIJK = new URLSearchParams(location.search).has('kijk');
+if (KIJK) {
+  document.querySelector('nav a[data-view="invoer"]').remove();
+  document.title = 'SSV’65 · Finales MO15/13 · Live (kijkversie)';
+}
 const SLOT_LABEL = { p1: 'Nr 1 poule', p2: 'Nr 2 poule', p3: 'Nr 3 poule', pl1: 'Nr 1 plaatsing', pl2: 'Nr 2 plaatsing' };
 const SHORT = { 'Kloetinge 1': 'K1', 'Bevelanders 1': 'B1', 'Bevelanders MO13-2': 'B13', 'SSV’65 - 1': 'SSV 1', 'SSV’65 - 2': 'SSV 2' };
 // Uit FINALESMO15.pdf (herzien 30-12-2026)
@@ -335,7 +341,7 @@ function scorers(slot) {
 }
 
 // ---------- weergave ----------
-const view = () => (['#invoer', '#ssv'].includes(location.hash) ? location.hash.slice(1) : 'stand');
+const view = () => (KIJK ? (location.hash === '#ssv' ? 'ssv' : 'stand') : (['#invoer', '#ssv'].includes(location.hash) ? location.hash.slice(1) : 'stand'));
 
 let pendingRender = false;
 function render() {
@@ -440,15 +446,15 @@ function renderSSV() {
           <span class="pos">${x.n === sc.list[0].n ? '★' : i + 1}</span>
           <span class="n">${esc(x.name)}<small>${[x.prior ? `${x.prior}× poule/plaatsing` : '', ...Object.entries(x.vs).map(([o, n]) => `${n}× vs ${esc(o)}`)].filter(Boolean).join(' · ')}</small></span>
           <span class="g">${x.n}</span></div>`).join('') + `</div>` : `<p class="empty">Nog geen doelpuntenmakers ingevoerd.</p>`) +
-      (sc.unknown > 0 ? `<p class="note">${sc.unknown} doelpunt${sc.unknown > 1 ? 'en' : ''} zonder naam. Kies bij Invoeren in het gele vakje wie scoorde.</p>` : '') +
-      `<h3>Selectie</h3>
+      (sc.unknown > 0 && !KIJK ? `<p class="note">${sc.unknown} doelpunt${sc.unknown > 1 ? 'en' : ''} zonder naam. Kies bij Invoeren in het gele vakje wie scoorde.</p>` : '') +
+      (KIJK ? '' : `<h3>Selectie</h3>
       <p class="note" style="margin-top:0">Eerder = doelpunten in de poule (28 dec) en plaatsing (29 dec).</p>
       <div class="plist">${(state.players[s] || []).map((n) => { const k = ((state.prior || {})[s] || {})[n] || 0; return `<div class="prow">
         <span class="pn">${esc(n)}</span><span class="pl">eerder</span>
         <button class="btn ps" data-prior="${esc(n)}" data-slot="${s}" data-pd="-1" aria-label="min">−</button><span class="pk">${k}</span>
         <button class="btn ps" data-prior="${esc(n)}" data-slot="${s}" data-pd="1" aria-label="plus">+</button>
         <button class="btn px" data-rmp="${esc(n)}" data-slot="${s}" aria-label="verwijder">×</button></div>`; }).join('') || '<span class="empty">Nog geen speelsters. Voeg ze hier toe, of tijdens het invoeren.</span>'}</div>
-      <form class="addrow" data-addp="${s}"><input name="n" placeholder="Naam speelster" autocomplete="off"><button class="btn small">Toevoegen</button></form>
+      <form class="addrow" data-addp="${s}"><input name="n" placeholder="Naam speelster" autocomplete="off"><button class="btn small">Toevoegen</button></form>`) + `
       </section>`;
   }
 
@@ -536,6 +542,7 @@ function pick(name) {
 
 // ---------- acties ----------
 async function post(url, body) {
+  if (KIJK) return;
   try { const s = await storePost(url, body); apply(s); return s; }
   catch (e) { toast('Niet opgeslagen: ' + e.message); }
 }
